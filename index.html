@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hypr-Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+    <div id="login-screen" class="window-frame">
+        <div class="login-content">
+            <span class="ascii-logo"> #HYPRCHAT</span>
+            <div class="input-group">
+                <label>USER@TERMINAL</label>
+                <input id="username-input" type="text" placeholder="...">
+            </div>
+            <div class="input-group">
+                <label>ACCESS_KEY</label>
+                <input id="password-input" type="password" placeholder="••••••••">
+            </div>
+            <div class="input-group">
+                <label>REMOTE_HOST</label>
+                <input id="server-ip" type="text" value="127.0.0.1">
+            </div>
+            <button id="login-btn">EXECUTE_LOGIN</button>
+        </div>
+    </div>
+
+    <div id="chat-container" class="window-frame" style="display: none;">
+        <header class="bar">
+          <div class="status-dot"></div>
+          <span class="title">HYPR-CHAT — <span id="current-room-display">general</span></span>
+          
+          <div class="header-controls" style="margin-left: auto; display: flex; align-items: center; gap: 15px;">
+              <input type="color" id="color-picker">
+              <button id="logout-btn" title="Cerrar Sesión">#EXIT</button>
+          </div>
+      </header>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+    <div class="sidebar-label">CANALES</div>
+    <ul id="rooms-list">
+        <li class="room-item active" data-room="general"># general</li>
+        <li class="room-item" data-room="dev"># dev</li>
+    </ul>
+    
+    <div id="new-room-container" style="padding: 10px; display: none;">
+        <input id="new-room-input" type="text" placeholder="nombre-sala..." 
+               style="width: 100%; background: #1e1e2e; border: 1px solid var(--border-color); color: white; padding: 5px;">
+    </div>
+    
+    <button id="add-room-btn">+ NUEVA SALA</button>
+</aside>
+
+            <section class="chat-area">
+                <div id="chat-box"></div>
+                <div class="input-area">
+                    <input id="message-input" type="text" placeholder="Escribir comando..." autocomplete="off">
+                </div>
+            </section>
+        </div>
+    </div>
+    <div id="delete-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <h3 id="modal-title">¿ELIMINAR SALA?</h3>
+        <p id="modal-text">Esta acción borrará el historial permanentemente.</p>
+        <div class="modal-buttons">
+            <button id="confirm-delete-btn" class="danger">ELIMINAR</button>
+            <button id="cancel-delete-btn">CANCELAR</button>
+        </div>
+    </div>
+</div>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

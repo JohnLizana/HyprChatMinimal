@@ -1,0 +1,357 @@
+/* --- VARIABLES DE COLOR (CATPPUCCIN MOCHA) --- */
+:root {
+  --bg-color: rgba(17, 17, 27, 0.9);
+  --border-color: #cba6f7;
+  --text-main: #cdd6f4;
+  --text-dim: #6c7086;
+  --accent: #f5c2e7;
+  --error: #f38ba8;
+  --gap: 12px;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+  font-family: 'JetBrains Mono', 'Courier New', monospace; 
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  background-color: #000; /* Fondo negro puro para resaltar el glow */
+  padding: var(--gap);
+  display: flex;
+  overflow: hidden;
+}
+
+/* --- FRAME ESTILO HYPRLAND --- */
+.window-frame {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 15px rgba(203, 166, 247, 0.3); /* Brillo neón */
+}
+
+/* --- HEADER BAR --- */
+.bar {
+  height: 45px;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  border-bottom: 1px solid rgba(203, 166, 247, 0.2);
+  flex-shrink: 0;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--border-color);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--border-color);
+}
+
+.title { color: var(--border-color); font-size: 0.8rem; margin-left: 12px; font-weight: bold; }
+
+/* --- LAYOUT --- */
+.main-layout { flex: 1; display: flex; overflow: hidden; }
+
+/* --- SIDEBAR --- */
+.sidebar {
+  width: 220px;
+  background: rgba(0, 0, 0, 0.2);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-label { color: var(--text-dim); font-size: 0.7rem; padding: 20px 15px 10px; letter-spacing: 2px; }
+
+#rooms-list { list-style: none; flex: 1; overflow-y: auto; }
+
+.room-item {
+  padding: 10px 20px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: 0.2s;
+  display: block;
+  display: list-item;
+}
+
+.room-item:hover { color: var(--accent); background: rgba(255,255,255,0.05); }
+
+.room-item.active {
+  color: var(--border-color);
+  background: rgba(203, 166, 247, 0.1);
+  border-left: 4px solid var(--border-color);
+}
+
+#add-room-btn {
+  margin: 15px;
+  background: transparent;
+  border: 1px dashed var(--text-dim);
+  color: var(--text-dim);
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+#add-room-btn:hover { border-color: var(--border-color); color: var(--border-color); }
+
+/* --- CHAT AREA --- */
+.chat-area { flex: 1; display: flex; flex-direction: column; background: transparent; }
+
+#chat-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Estilo de Mensajes tipo Terminal */
+.message { font-size: 0.9rem; line-height: 1.4; color: var(--text-main); }
+.message .time { color: var(--text-dim); margin-right: 10px; }
+.message .user { color: var(--accent); font-weight: bold; }
+
+/* --- INPUT AREA --- */
+.input-area { padding: 15px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+
+#message-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--text-dim);
+  padding: 12px;
+  color: var(--accent);
+  outline: none;
+  border-radius: 4px;
+}
+
+#message-input:focus { border-color: var(--border-color); box-shadow: 0 0 10px rgba(203, 166, 247, 0.2); }
+
+/* --- LOGIN SCREEN --- */
+.login-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+.ascii-logo { font-size: 2.2rem; color: var(--border-color); margin-bottom: 40px; text-shadow: 0 0 15px var(--border-color); font-weight: bold; }
+
+.input-group { margin-bottom: 15px; width: 320px; }
+.input-group label { display: block; color: var(--text-dim); font-size: 0.7rem; margin-bottom: 6px; }
+.input-group input { 
+    width: 100%; 
+    background: rgba(0,0,0,0.5); 
+    border: 1px solid var(--text-dim); 
+    padding: 12px; 
+    color: #fff; 
+    border-radius: 4px;
+}
+
+#login-btn {
+  margin-top: 10px;
+  width: 320px;
+  padding: 15px;
+  background: var(--border-color);
+  color: #11111b;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--border-color);
+  border-radius: 4px;
+}
+
+#login-btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+/* SCROLLBARS */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 10px; }
+.room-item.active {
+  color: #ffffff; /* Blanco puro para resaltar */
+  background: rgba(203, 166, 247, 0.25); /* Fondo lila más opaco */
+  border-left: 4px solid var(--border-color);
+  font-weight: bold;
+  /* Efecto de resplandor neón en el texto */
+  text-shadow: 0 0 8px var(--border-color);
+  /* Un pequeño borde interno para dar profundidad */
+  box-shadow: inset 0 0 10px rgba(203, 166, 247, 0.1);
+}
+
+.room-item {
+  padding: 12px 20px;
+  color: var(--text-dim); /* Los canales no activos se ven más apagados */
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.room-item:hover:not(.active) {
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.05);
+  padding-left: 25px; /* Pequeña animación de desplazamiento al pasar el mouse */
+}
+#message-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--text-dim);
+  padding: 14px;
+  color: var(--accent); /* Color magenta claro al escribir */
+  outline: none;
+  border-radius: 6px;
+  caret-color: var(--border-color); /* El cursor parpadeante es lila */
+  transition: 0.3s;
+}
+
+#message-input:focus {
+  border-color: var(--border-color);
+  box-shadow: 0 0 15px rgba(203, 166, 247, 0.2);
+}
+#add-room-btn {
+  margin: 10px 15px;
+  background: rgba(203, 166, 247, 0.05);
+  border: 1px dashed var(--border-color);
+  color: var(--border-color);
+  padding: 8px;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  transition: 0.3s;
+  text-transform: uppercase;
+}
+
+#add-room-btn:hover {
+  background: var(--border-color);
+  color: #11111b;
+  box-shadow: 0 0 10px var(--border-color);
+}
+#logout-btn {
+    background: transparent;
+    border: 1px solid var(--error);
+    color: var(--error);
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+#logout-btn:hover {
+    background: var(--error);
+    color: #11111b;
+    box-shadow: 0 0 10px var(--error);
+}
+/* Fuerza la visibilidad en el motor nativo de Tauri */
+#rooms-list {
+    display: block !important; /* Cambiamos de flex a block para evitar colapsos */
+    width: 100%;
+    height: auto;
+    min-height: 20px;
+    overflow-y: visible; /* Cambiamos temporalmente a visible para debug */
+}
+
+.room-item {
+    display: block !important;
+    width: 100%;
+    padding: 12px 20px !important;
+    background: rgba(255, 255, 255, 0.02); /* Un fondo ligero para ver si aparece */
+    color: #cdd6f4 !important;
+    border-left: 3px solid transparent;
+    margin-bottom: 2px;
+    box-sizing: border-box;
+}
+
+.room-item.active {
+    background: rgba(203, 166, 247, 0.1) !important;
+    border-left: 3px solid var(--border-color) !important;
+    color: #ffffff !important;
+}
+#new-room-input {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    outline: none;
+    border-radius: 4px;
+    box-shadow: 0 0 5px var(--border-color);
+}
+
+/* Asegurar que el botón se vea bien */
+#add-room-btn {
+    width: calc(100% - 30px);
+    margin: 10px 15px;
+    background: transparent;
+    border: 1px dashed var(--border-color);
+    color: var(--border-color);
+    padding: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+/* --- Estilos del Modal Corregidos --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Un poco más oscuro para resaltar */
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #11111b; /* Fondo oscuro sólido (Catppuccin Crust) */
+    border: 2px solid var(--border-color);
+    padding: 30px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5), 0 0 10px var(--border-color);
+    color: #cdd6f4; /* TEXTO PRINCIPAL EN BLANCO AZULADO */
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    color: var(--border-color); /* El título usa el color neón actual */
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.modal-content p {
+    color: #a6adc8; /* Texto secundario gris claro para que se lea bien */
+    margin: 15px 0;
+    font-size: 0.9rem;
+}
+
+.modal-buttons {
+    display: flex; 
+    justify-content: space-between; 
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: white; /* ASEGURA LETRAS BLANCAS EN BOTONES */
+    padding: 10px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.modal-buttons button:hover {
+    background: var(--border-color);
+    color: #11111b; /* Texto oscuro al pasar el ratón para contraste */
+}
+
+/* Estilo especial para el botón de eliminar */
+.modal-buttons button.danger {
+    border-color: #f38ba8;
+    color: #f38ba8;
+}
+
+.modal-buttons button.danger:hover {
+    background: #f38ba8;
+    color: #11111b;
+}
