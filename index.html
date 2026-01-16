@@ -6,6 +6,8 @@
     <title>Hypr-Chat</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/styles.css" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0a84ff" />
 </head>
 <body>
     <div id="login-screen" class="window-frame">
@@ -72,6 +74,17 @@
         </div>
     </div>
 </div>
+
     <script type="module" src="/src/main.ts"></script>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js')
+            .then(() => console.log('Service Worker registrado'))
+            .catch((err) => console.warn('Fallo registro SW:', err));
+        });
+      }
+    </script>
 </body>
 </html>
